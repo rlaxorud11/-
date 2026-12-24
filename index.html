@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>구구단을 외자! - 구구단 게임</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <span class="eyebrow">FUN MATH · MULTIPLICATION GAME</span>
+      <h1>구구단을 외자!</h1>
+      <p>단을 선택하고 5문제를 풀어 보세요. 정답과 오답을 바로 확인할 수 있어요.</p>
+    </header>
+
+    <section class="panel setup-panel" id="setupPanel">
+      <h2>게임 설정</h2>
+      <label for="danSelect">도전할 구구단을 선택하세요</label>
+      <div class="setup-row">
+        <select id="danSelect" aria-label="구구단 선택">
+          <option value="random">랜덤 구구단 (2~9단)</option>
+          <option value="2">2단</option><option value="3">3단</option>
+          <option value="4">4단</option><option value="5">5단</option>
+          <option value="6">6단</option><option value="7">7단</option>
+          <option value="8">8단</option><option value="9">9단</option>
+        </select>
+        <button class="primary-btn" id="startBtn">게임 시작</button>
+      </div>
+      <div class="rules">
+        <div><strong>5문제</strong><span>한 라운드</span></div>
+        <div><strong>즉시 채점</strong><span>정답 확인</span></div>
+        <div><strong>결과 요약</strong><span>정답·오답 개수</span></div>
+      </div>
+    </section>
+
+    <section class="panel game-panel hidden" id="gamePanel">
+      <div class="game-top">
+        <span class="tag" id="roundTag">문제 1 / 5</span>
+        <span class="tag soft-tag" id="danTag">2단</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="question-area">
+        <p class="question-label">다음 문제의 정답은?</p>
+        <div class="question" id="questionText">2 × 3 = ?</div>
+        <form id="answerForm" autocomplete="off">
+          <input id="answerInput" type="number" inputmode="numeric" placeholder="정답 입력" aria-label="정답 입력" required>
+          <button class="primary-btn" type="submit" id="submitBtn">정답 확인</button>
+        </form>
+        <p class="feedback" id="feedback" aria-live="polite">정답을 입력하고 확인 버튼을 눌러 주세요.</p>
+      </div>
+      <div class="score-strip">
+        <div><span>정답</span><strong id="correctCount">0</strong></div>
+        <div><span>오답</span><strong id="wrongCount">0</strong></div>
+        <div><span>남은 문제</span><strong id="remainingCount">5</strong></div>
+      </div>
+      <button class="text-btn" id="quitBtn">게임 종료</button>
+    </section>
+
+    <section class="panel result-panel hidden" id="resultPanel">
+      <div class="result-icon" id="resultIcon">★</div>
+      <p class="eyebrow">ROUND COMPLETE</p>
+      <h2 id="resultTitle">잘했어요!</h2>
+      <p class="result-score"><strong id="finalScore">0</strong><span> / 5개 정답</span></p>
+      <div class="result-grid">
+        <div><span>정답 개수</span><strong id="finalCorrect">0</strong></div>
+        <div><span>오답 개수</span><strong id="finalWrong">0</strong></div>
+      </div>
+      <div class="review">
+        <h3>문제 풀이 결과</h3>
+        <ul id="reviewList"></ul>
+      </div>
+      <div class="result-actions">
+        <button class="primary-btn" id="retryBtn">다시 도전하기</button>
+        <button class="secondary-btn" id="homeBtn">단 선택하기</button>
+      </div>
+    </section>
+
+    <footer>매일 조금씩 연습하면 구구단이 쉬워져요!</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
